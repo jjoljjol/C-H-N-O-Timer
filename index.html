@@ -38,6 +38,7 @@
 </header>
 
 <main class="layout">
+  <div class="side">
   <!-- ── 왼쪽/상단: 실시간 타이머 ───────────────────────────── -->
   <section class="timer-panel" aria-label="카페인 타이머">
     <div class="card timer-card" id="timer-card">
@@ -104,6 +105,21 @@
     </p>
   </section>
 
+  <!-- ── 왼쪽 아래: 오늘 기록 ──────────────────────────────── -->
+  <section class="log-panel" aria-label="오늘 마신 음료">
+    <div class="log-head">
+      <h2>오늘 마신 것</h2>
+      <span class="log-total" id="log-total">0mg</span>
+    </div>
+    <ul class="log-list" id="log-list"></ul>
+    <p class="log-empty" id="log-empty">
+      아직 기록이 없어요.<br />
+      음료를 누르면 바로 타이머가 시작됩니다.
+    </p>
+    <button type="button" class="ghost-btn" id="btn-clear-day" hidden>오늘 기록 지우기</button>
+  </section>
+  </div>
+
   <!-- ── 오른쪽: 음료 찾기 ─────────────────────────────────── -->
   <section class="list-panel" id="beverages" aria-label="음료 목록">
     <div class="search-row">
@@ -133,19 +149,6 @@
     </div>
   </section>
 
-  <!-- ── 왼쪽 아래: 오늘 기록 ──────────────────────────────── -->
-  <section class="log-panel" aria-label="오늘 마신 음료">
-    <div class="log-head">
-      <h2>오늘 마신 것</h2>
-      <span class="log-total" id="log-total">0mg</span>
-    </div>
-    <ul class="log-list" id="log-list"></ul>
-    <p class="log-empty" id="log-empty">
-      아직 기록이 없어요.<br />
-      음료를 누르면 바로 타이머가 시작됩니다.
-    </p>
-    <button type="button" class="ghost-btn" id="btn-clear-day" hidden>오늘 기록 지우기</button>
-  </section>
 </main>
 
 <footer class="site-foot">
