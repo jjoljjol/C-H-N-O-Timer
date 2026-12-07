@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>서비스 소개 · C·H·N·O Timer</title>
+<meta name="description" content="C·H·N·O Timer(카페인 수면 타이머)를 만든 사람과 이유, 계산 모델, 카페인 데이터의 출처 기준과 신뢰도 표시, 운영 원칙과 문의처를 소개합니다." />
+<meta name="theme-color" content="#0a0e13" />
+<meta name="color-scheme" content="dark light" />
+<link rel="canonical" href="https://jjoljjol.github.io/C-H-N-O-Timer/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="서비스 소개 — C·H·N·O Timer" />
+<meta property="og:description" content="AIorSI가 만든 카페인 수면 타이머. 만든 이유, 계산 모델, 데이터 출처 기준, 문의처." />
+<meta property="og:url" content="https://jjoljjol.github.io/C-H-N-O-Timer/about.html" />
+<meta property="og:site_name" content="C·H·N·O Timer" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+<a class="skip-link" href="#doc">본문으로 건너뛰기</a>
+
+<header class="doc-bar">
+  <a class="doc-brand" href="index.html">C·H·N·O <span>카페인 수면 타이머</span></a>
+  <nav class="doc-nav" aria-label="사이트 메뉴">
+    <a class="doc-nav-app" href="index.html">타이머 열기</a>
+    <a href="guide.html">가이드</a>
+    <a href="about.html" aria-current="page">소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+  </nav>
+</header>
+
+<main class="doc" id="doc">
+  <div class="doc-head">
+    <p class="eyebrow">About</p>
+    <h1>서비스 소개</h1>
+    <p class="lede">
+      C·H·N·O Timer는 “지금 마신 커피가 몇 시까지 내 잠을 방해할까”를 숫자로 보여 주는 무료 웹앱입니다.
+      회원가입도, 앱 설치도, 서버도 없습니다. 브라우저에서 열면 바로 계산이 시작됩니다.
+    </p>
+    <p class="doc-meta">운영 AIorSI · 최종 갱신 2026년 12월 8일</p>
+  </div>
+
+  <nav class="doc-toc" aria-label="목차">
+    <p>목차</p>
+    <ol>
+      <li><a href="#a1">왜 만들었나</a></li>
+      <li><a href="#a2">무엇을 계산하나</a></li>
+      <li><a href="#a3">카페인 데이터와 출처 기준</a></li>
+      <li><a href="#a4">운영 원칙</a></li>
+      <li><a href="#a5">만든 사람</a></li>
+      <li><a href="#a6">문의와 다른 프로젝트</a></li>
+    </ol>
+  </nav>
+
+  <section id="a1">
+    <h2><span class="num">01</span>왜 만들었나</h2>
+    <p>
+      카페인은 한국에서 가장 흔한 각성제이지만, 정작 “내 몸에 얼마나 남았는지”를 알려 주는 도구는 드뭅니다.
+      커피 한 잔의 카페인은 브랜드와 사이즈에 따라 100mg에서 370mg까지 차이 나고, 반감기는 사람마다 3시간에서
+      10시간 이상으로 벌어집니다. 그런데도 대부분은 “커피는 6시간이면 빠진다”는 어림짐작으로 판단합니다.
+    </p>
+    <p>
+      C·H·N·O는 그 판단을 조금 더 구체적으로 만들기 위해 시작했습니다. 이름은
+      <strong>C</strong>affeine <strong>H</strong>alf-life <strong>N</strong>ight-<strong>O</strong>ff,
+      즉 “카페인 반감기로 잠들 시각을 계산한다”는 뜻입니다. 국내 프랜차이즈와 편의점 음료의 실제 카페인 표기를
+      한 곳에 모으고, 나이·몸무게·민감도로 보정한 추정치를 실시간으로 보여 줍니다.
+    </p>
+  </section>
+
+  <section id="a2">
+    <h2><span class="num">02</span>무엇을 계산하나</h2>
+    <ul class="list">
+      <li><strong>지금 체내 카페인(mg)</strong> — 마신 음료마다 1차 반감기로 감쇠시켜 합산합니다.</li>
+      <li><strong>숙면 가능 시각</strong> — 잔량이 내 임계값(몸무게 × 민감도) 아래로 내려가는 최초 시각을 이분법으로 찾습니다.</li>
+      <li><strong>하루 섭취량</strong> — 나이와 몸무게로 식약처 기준(성인 400mg, 청소년 체중 1kg당 2.5mg)을 적용합니다.</li>
+      <li><strong>취침 시각 예상치</strong> — 설정한 취침 시각에 남을 양과 안전·주의·위험 판정을 보여 줍니다.</li>
+    </ul>
+    <p>
+      계산식과 근거, 개인차에 대한 설명은 <a href="guide.html">카페인 반감기와 수면 가이드</a>에 정리해 두었습니다.
+      앱은 진단 도구가 아니라 <em>추정</em> 도구이며, 화면 곳곳에 그 한계를 함께 표시합니다.
+    </p>
+  </section>
+
+  <section id="a3">
+    <h2><span class="num">03</span>카페인 데이터와 출처 기준</h2>
+    <p>
+      2026년 12월 기준으로 27개 브랜드, 63개 음료, 122개 용량을 수록했습니다. 프랜차이즈 커피, 편의점·마트
+      캔커피, 에너지드링크, 밀크티·차·탄산, 에스프레소와 믹스커피 기준값이 포함됩니다.
+    </p>
+    <p>
+      값마다 신뢰도 등급을 붙여, 확인한 수준을 숨기지 않습니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>데이터 신뢰도 등급</caption>
+        <thead>
+          <tr><th>등급</th><th>의미</th><th>화면 표시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>official</strong></td><td>브랜드 공식 메뉴·영양정보에 적힌 값</td><td>그대로</td></tr>
+          <tr><td><strong>label</strong></td><td>제품 포장(라벨)의 총카페인 표기</td><td>그대로</td></tr>
+          <tr><td><strong>mfds</strong></td><td>식약처 조사·공공데이터 값</td><td>그대로</td></tr>
+          <tr><td><strong>secondary</strong></td><td>공식 표를 직접 확인하지 못했고, 인용 자료가 서로 일치</td><td>그대로</td></tr>
+          <tr><td><strong>estimated</strong></td><td>공식 수치가 없어 같은 제품의 다른 용량·샷 비율로 계산</td><td>“추정” 표시</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      카페인 함량은 같은 메뉴라도 원두, 레시피, 얼음 양, 매장에 따라 달라집니다. 프랜차이즈 공식 표기는
+      “1회 제공량(컵용량)” 기준이므로, 실제로 마신 양이 다르면 값도 달라집니다. 브랜드별 출처 링크와
+      값 계산 방식은 저장소의
+      <a href="https://github.com/jjoljjol/C-H-N-O-Timer/blob/main/DATA-SOURCES.md" target="_blank" rel="noopener">DATA-SOURCES.md</a>에
+      모두 공개되어 있습니다.
+    </p>
+    <div class="note">
+      <p>앱이 음료를 기록할 때 “오늘 권고량 초과” 또는 “취침 시 임계값 초과”를 감지하면 한 번 막아 세우고,
+      왜 걸렸는지 mg 계산과 함께 보여 줍니다. 기록을 막는 것이 아니라 확인을 한 번 더 요구하는 장치입니다.</p>
+    </div>
+  </section>
+
+  <section id="a4">
+    <h2><span class="num">04</span>운영 원칙</h2>
+    <ul class="list">
+      <li><strong>계정 없음</strong> — 이름, 이메일, 전화번호를 받지 않습니다.</li>
+      <li><strong>서버 없음</strong> — 입력한 나이·몸무게·음료 기록은 브라우저 <code>localStorage</code>에만 저장되고 어디로도 전송되지 않습니다.</li>
+      <li><strong>추적 없음</strong> — 자체 분석 도구를 두지 않습니다. 다만 사이트 운영을 위해 Google AdSense 광고를 게재할 수 있고, 이 경우 Google이 쿠키를 사용합니다. 자세한 내용과 거부 방법은 <a href="privacy.html">개인정보처리방침</a>에 적어 두었습니다.</li>
+      <li><strong>광고와 콘텐츠의 분리</strong> — 광고는 콘텐츠 영역과 구분해 표시하고, 제휴 링크에는 “제휴” 표기를 붙입니다.</li>
+      <li><strong>수정 가능성</strong> — 데이터 오류를 발견하면 알려 주세요. 확인 후 출처와 함께 고칩니다.</li>
+      <li><strong>공개 소스</strong> — 코드는 MIT 라이선스로 <a href="https://github.com/jjoljjol/C-H-N-O-Timer" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다.</li>
+    </ul>
+  </section>
+
+  <section id="a5">
+    <h2><span class="num">05</span>만든 사람</h2>
+    <p>
+      <strong>AIorSI</strong>는 분자생물학 박사 과정을 거쳐 연구와 개발을 오가는 개인이 만드는 프로젝트입니다.
+      논문과 실험 노트에 갇힌 내용을 일상의 언어로 옮기는 일, 그리고 그 과정에서 필요해 직접 만든 작은 도구들을
+      공개합니다. C·H·N·O Timer도 “내일 아침 컨디션을 위해 오늘 몇 시에 커피를 끊어야 하나”라는 개인적인
+      질문에서 시작했습니다.
+    </p>
+    <p>
+      대표 작업으로는 유튜브 채널 <a href="https://www.youtube.com/@AIorSI" target="_blank" rel="noopener">@AIorSI</a>의
+      짧은 과학 영상, 블루투스 신호만으로 거리를 재는 모바일 앱 두 가지(Tailradar, Heart-beat), 그리고 개인
+      사이트 <a href="https://jjoljjol.github.io/my-homepage/" target="_blank" rel="noopener">jjoljjol.github.io/my-homepage</a>가
+      있습니다.
+    </p>
+  </section>
+
+  <section id="a6">
+    <h2><span class="num">06</span>문의와 다른 프로젝트</h2>
+    <p>
+      데이터 오류 제보, 기능 제안, 협업 문의는 아래로 보내 주세요. 영업일 기준 72시간 안에 답변드립니다.
+      카페인 함량 정보는 제품 포장 사진이나 공식 페이지 링크를 함께 보내 주시면 확인이 빠릅니다.
+    </p>
+    <ul class="list">
+      <li>이메일 — <a href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a></li>
+      <li>저장소 — <a href="https://github.com/jjoljjol/C-H-N-O-Timer" target="_blank" rel="noopener">github.com/jjoljjol/C-H-N-O-Timer</a></li>
+      <li>유튜브 — <a href="https://www.youtube.com/@AIorSI" target="_blank" rel="noopener">@AIorSI</a></li>
+    </ul>
+    <div class="caution">
+      <p><strong>의료 문의는 받지 않습니다.</strong> 이 앱과 문서는 의학적 진단·처방을 제공하지 않습니다.
+      수면 장애, 심장 질환, 임신 중 카페인 섭취에 관한 판단은 의료진과 상담하세요.</p>
+    </div>
+
+    <nav class="next-links" aria-label="다음 문서">
+      <a href="index.html">타이머 열기<span>내 기준으로 바로 계산</span></a>
+      <a href="guide.html">카페인·수면 가이드<span>반감기 원리와 계산법</span></a>
+      <a href="terms.html">이용약관<span>면책과 서비스 범위</span></a>
+    </nav>
+  </section>
+
+  <footer class="doc-foot">
+    <nav class="foot-links" aria-label="사이트 정보">
+      <a href="index.html">타이머</a>
+      <a href="guide.html">가이드</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+    </nav>
+    <p>C·H·N·O Timer · AIorSI 프로젝트 · MIT License</p>
+    <p>문의 <a href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a> · 의학적 조언이 아닙니다.</p>
+  </footer>
+</main>
+</body>
+</html>

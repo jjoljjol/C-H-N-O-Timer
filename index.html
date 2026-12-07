@@ -7,6 +7,12 @@
 <meta name="description" content="국내 카페인 음료를 한 번 누르면 체내 카페인 잔량과 숙면 가능 시각을 실시간으로 계산합니다. 프랜차이즈 커피·편의점 커피·에너지드링크 용량별 카페인 DB 포함." />
 <meta name="theme-color" content="#0b0f14" />
 <meta name="color-scheme" content="dark light" />
+<link rel="canonical" href="https://jjoljjol.github.io/C-H-N-O-Timer/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="카페인 수면 타이머 · C·H·N·O" />
+<meta property="og:description" content="국내 카페인 음료를 한 번 누르면 체내 카페인 잔량과 숙면 가능 시각을 실시간으로 계산합니다." />
+<meta property="og:url" content="https://jjoljjol.github.io/C-H-N-O-Timer/" />
+<meta property="og:site_name" content="C·H·N·O Timer" />
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -103,6 +109,15 @@
     <p class="disclaimer">
       ※ 나이·체중·반감기로 계산한 약동학 <em>추정치</em>입니다. 개인차, 복용 중인 약, 흡연·임신 여부에 따라 크게 달라질 수 있으니 참고용으로만 사용하세요.
     </p>
+
+    <a class="guide-link" href="guide.html">
+      <span class="guide-link-tag">가이드</span>
+      <span class="guide-link-text">
+        <strong>카페인 반감기와 하루 권고량</strong>
+        <span>이 숫자가 어떻게 계산되는지, 언제까지 마셔야 잘 잘 수 있는지</span>
+      </span>
+      <span class="guide-link-arrow" aria-hidden="true">→</span>
+    </a>
   </section>
 
   <!-- ── 왼쪽 아래: 오늘 기록 ──────────────────────────────── -->
@@ -152,11 +167,17 @@
 </main>
 
 <footer class="site-foot">
-  <p>
+  <nav class="foot-links" aria-label="사이트 정보">
+    <a href="guide.html">카페인·수면 가이드</a>
+    <a href="about.html">소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+  </nav>
+  <p class="foot-note">
     카페인 데이터는 브랜드 공식 영양정보·제품 라벨·식약처 자료를 정리한 것이며, 매장·시즌에 따라 달라질 수 있습니다.
     <button type="button" class="link-btn" id="btn-sources">데이터 출처 보기</button>
   </p>
-  <p class="foot-dim">C·H·N·O Timer · MIT License · 의학적 조언이 아닙니다.</p>
+  <p class="foot-dim">C·H·N·O Timer · AIorSI 프로젝트 · MIT License · 의학적 조언이 아닙니다.</p>
 </footer>
 
 <!-- ── 바텀시트 ─────────────────────────────────────────────── -->

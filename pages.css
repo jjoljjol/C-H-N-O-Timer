@@ -1,0 +1,427 @@
+/* ─────────────────────────────────────────────────────────────
+   C·H·N·O Timer — 문서 페이지 공용 스타일
+   guide.html · about.html · privacy.html · terms.html 에서 사용.
+   앱(index.html/styles.css)의 팔레트를 그대로 이어받되,
+   긴 글을 읽기 위한 조판만 따로 정의한다. 앱 스타일과 충돌하지 않도록
+   별도 파일로 분리했다.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --bg: #0a0e13;
+  --bg-2: #0e141b;
+  --card: #131b25;
+  --card-2: #18222e;
+  --card-3: #1e2a38;
+  --line: #22303f;
+  --line-soft: #1a2634;
+  --text: #e9f0f8;
+  --text-2: #9fb0c4;
+  --text-3: #6b7f95;
+  --amber: #ffb454;
+  --amber-2: #ff8a3d;
+  --mint: #5de8b3;
+  --danger: #ff6b81;
+  --radius: 20px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f6fa;
+    --bg-2: #eaeef5;
+    --card: #ffffff;
+    --card-2: #f7f9fc;
+    --card-3: #eef2f7;
+    --line: #dfe6ef;
+    --line-soft: #e9eef5;
+    --text: #101a26;
+    --text-2: #4b5c70;
+    --text-3: #8494a6;
+    --amber: #b8630a;
+    --amber-2: #c96100;
+    --mint: #0f7d5b;
+    --danger: #c02a41;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(255, 180, 84, 0.09), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(93, 232, 179, 0.07), transparent 55%),
+    var(--bg);
+  min-height: 100dvh;
+  padding-top: var(--sat);
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  z-index: 100;
+  color: var(--text);
+}
+.skip-link:focus { top: calc(12px + var(--sat)); }
+
+/* ── 상단 바 ─────────────────────────────────────────────── */
+.doc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+  min-height: 60px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.doc-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  color: var(--amber);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  font-size: 14px;
+  text-decoration: none;
+}
+.doc-brand:hover { text-decoration: none; }
+.doc-brand span {
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.doc-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-size: 12.5px;
+}
+.doc-nav a {
+  padding: 7px 10px;
+  border-radius: 9px;
+  color: var(--text-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.doc-nav a:hover { color: var(--text); background: var(--card-2); text-decoration: none; }
+.doc-nav a[aria-current="page"] { color: var(--amber); background: var(--card-2); }
+.doc-nav a.doc-nav-app { color: var(--text); border: 1px solid var(--line); }
+
+/* ── 본문 ───────────────────────────────────────────────── */
+.doc {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 34px 20px 72px;
+}
+
+.doc-head { padding-bottom: 8px; }
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(27px, 5vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.lede {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-2);
+}
+.doc-meta {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.doc-toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+}
+.doc-toc p {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  text-transform: uppercase;
+}
+.doc-toc ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--text-2);
+  columns: 2;
+  column-gap: 20px;
+}
+.doc-toc li { margin: 4px 0; break-inside: avoid; }
+.doc-toc a { color: var(--text-2); }
+.doc-toc a:hover { color: var(--amber); text-decoration: none; }
+
+.doc section { margin: 0 0 44px; }
+
+h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 20.5px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 76px;
+}
+h2 .num {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  transform: translateY(-2px);
+  font-variant-numeric: tabular-nums;
+}
+
+h3 {
+  margin: 26px 0 8px;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+p { margin: 0 0 14px; font-size: 15.5px; color: var(--text-2); }
+.doc p strong, .doc li strong { color: var(--text); font-weight: 700; }
+em { font-style: normal; color: var(--text); font-weight: 600; }
+
+ul.list, ol.list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  font-size: 15.5px;
+  color: var(--text-2);
+}
+ul.list li, ol.list li { margin: 7px 0; }
+ul.list li::marker { color: var(--amber); }
+
+/* 카드형 강조 */
+.note,
+.caution,
+.formula {
+  margin: 18px 0;
+  padding: 15px 18px;
+  border-radius: 0 14px 14px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.note {
+  background: color-mix(in srgb, var(--mint) 10%, var(--card));
+  border-left: 3px solid var(--mint);
+}
+.note p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+.note p + p { margin-top: 8px; }
+.caution {
+  background: color-mix(in srgb, var(--danger) 10%, var(--card));
+  border-left: 3px solid var(--danger);
+}
+.caution p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+.caution p + p { margin-top: 8px; }
+.formula {
+  background: var(--card-3);
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--amber);
+  font-family: ui-monospace, SFMono-Regular, Menlo, "D2Coding", monospace;
+  font-size: 14px;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.formula .cap {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font);
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+/* 표 */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 0 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--card);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 460px;
+  font-size: 14px;
+}
+caption {
+  padding: 10px 14px 0;
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-3);
+}
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+th {
+  background: var(--card-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+td strong { color: var(--text); }
+
+/* FAQ */
+.faq { display: flex; flex-direction: column; gap: 8px; }
+.faq details {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 0 18px;
+}
+.faq details[open] { border-color: color-mix(in srgb, var(--amber) 40%, var(--line-soft)); }
+.faq summary {
+  cursor: pointer;
+  padding: 15px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before {
+  content: "Q";
+  flex: none;
+  margin-top: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+}
+.faq details[open] summary::before { content: "A"; color: var(--mint); background: color-mix(in srgb, var(--mint) 16%, transparent); }
+.faq .faq-a { padding: 0 0 16px; }
+.faq .faq-a p { margin: 0 0 10px; font-size: 14.5px; }
+.faq .faq-a p:last-child { margin-bottom: 0; }
+
+/* 하단 이동 카드 */
+.next-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.next-links a {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.next-links a span { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 500; color: var(--text-3); }
+.next-links a:hover { border-color: var(--amber); text-decoration: none; }
+
+/* ── 푸터 ───────────────────────────────────────────────── */
+.doc-foot {
+  margin-top: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.doc-foot .foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.doc-foot .foot-links a { color: var(--text-2); font-weight: 600; }
+.doc-foot .foot-links a:hover { color: var(--amber); }
+.doc-foot p { margin: 0 0 6px; font-size: 12.5px; color: var(--text-3); }
+
+@media (max-width: 620px) {
+  .doc { padding: 26px 16px 56px; }
+  .doc-toc ol { columns: 1; }
+  .doc-bar { padding: 8px 12px; }
+  .doc-brand span { display: none; }
+  .doc-nav { font-size: 12px; }
+  .doc-nav a { padding: 6px 8px; }
+  .doc-nav a.doc-nav-app { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

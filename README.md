@@ -144,9 +144,26 @@ tools/build_data.py   DB 생성기
 tools/validate_data.py DB 검증
 tools/run_tests.py    계산 테스트 실행 (quickjs)
 tests/caffeine.test.js 계산 테스트 (브라우저 콘솔에서도 실행 가능)
+
+# 문서 페이지 (정적, pages.css 공용)
+guide.html            카페인 반감기·권고량·숙면 컷오프 계산 가이드 + FAQ
+about.html            서비스 소개·데이터 신뢰도 기준·문의
+privacy.html          개인정보처리방침 (localStorage, AdSense 쿠키 고지)
+terms.html            이용약관·건강정보 면책
+pages.css             문서 페이지 전용 스타일
+robots.txt, sitemap.xml  크롤러·색인용
+
 sw.js, manifest.json  PWA
 icons/                앱 아이콘
 ```
+
+문서 페이지는 앱과 같은 팔레트를 쓰지만, 앱의 `styles.css`(데스크톱에서 `body{overflow:hidden}`)와
+충돌하지 않도록 스타일을 `pages.css`로 분리했습니다. 앱 상단 타이머 아래의 가이드 카드와
+모든 페이지 푸터가 `가이드 · 소개 · 개인정보처리방침 · 이용약관`으로 서로 연결합니다.
+
+> `robots.txt`는 도메인 루트(`https://jjoljjol.github.io/robots.txt`)에서만 효력이 있습니다. 이 저장소는
+> 프로젝트 페이지(`/C-H-N-O-Timer/`)라서 파일을 두어도 크롤러가 읽지 않을 수 있으므로, Search Console에는
+> `sitemap.xml` URL을 직접 제출하는 편이 확실합니다.
 
 ### 테스트
 
@@ -197,6 +214,7 @@ PARTNER_RECOMMENDATION_SLOT.render = function () {
 - 서버 전송 없음, 계정 없음, 분석 도구 없음.
 - 저장 항목: 나이·몸무게·민감도·취침 시각·반감기·임계값 설정, 오늘 마신 음료 기록, 즐겨찾기·최근·마지막 사이즈, 브리핑/알림 표시 날짜. 모두 `localStorage`(키 prefix `chno.`).
 - 설정 → “모든 기록·설정 초기화”로 한 번에 지울 수 있습니다.
+- 광고(Google AdSense)를 붙이는 경우 쿠키·맞춤형 광고 고지가 필요하며, 그 내용은 `privacy.html`에 반영되어 있습니다.
 
 ## 면책
 

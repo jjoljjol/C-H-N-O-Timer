@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>카페인 반감기와 수면 가이드 · 언제까지 마셔야 잘 잘 수 있을까</title>
+<meta name="description" content="카페인 반감기(평균 3~7시간)의 원리, 나이·체중·흡연·임신이 대사에 미치는 영향, 식약처 하루 최대 섭취 권고량(성인 400mg·임산부 300mg·청소년 체중 1kg당 2.5mg), 숙면 컷오프 계산법과 한국 시판 음료 카테고리별 카페인 특징을 정리했습니다." />
+<meta name="theme-color" content="#0a0e13" />
+<meta name="color-scheme" content="dark light" />
+<link rel="canonical" href="https://jjoljjol.github.io/C-H-N-O-Timer/guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="카페인 반감기와 수면 가이드 — C·H·N·O" />
+<meta property="og:description" content="반감기 원리, 식약처 권고량, 숙면 컷오프 계산법, 카테고리별 카페인 함량, 자주 묻는 질문 8가지." />
+<meta property="og:url" content="https://jjoljjol.github.io/C-H-N-O-Timer/guide.html" />
+<meta property="og:site_name" content="C·H·N·O Timer" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="pages.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "카페인 반감기가 5시간이면 10시간 뒤에는 몸에 남아 있지 않나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 반감기는 '절반이 빠져나가는 시간'이므로 5시간마다 잔량이 절반이 됩니다. 100mg을 마시면 5시간 뒤 50mg, 10시간 뒤 25mg, 15시간 뒤 12.5mg이 남습니다. 사실상 거의 0이 되려면 4~5반감기, 즉 20~25시간이 걸립니다."}},
+    {"@type": "Question", "name": "디카페인 커피는 카페인이 정말 0인가요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "0이 아닙니다. 국내 표시기준상 카페인을 90% 이상 제거하면 '디카페인'으로 표시할 수 있습니다. 스타벅스 디카페인 카페 아메리카노는 Tall 10mg·Grande 15mg·Venti 20mg으로 표기되며, 일반 아메리카노(150mg)의 10분의 1 수준입니다."}},
+    {"@type": "Question", "name": "하루 400mg은 커피 몇 잔인가요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "스타벅스 카페 아메리카노 Tall(355ml, 150mg)이면 약 2.6잔입니다. 다만 투썸플레이스 아메리카노 ICE Max(591ml, 372mg)처럼 큰 사이즈는 한 잔으로 400mg의 93%를 채우므로 잔 수보다 총 mg으로 세는 편이 안전합니다."}},
+    {"@type": "Question", "name": "저녁에 커피를 마셔도 잘 자는데 괜찮은 건가요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "주관적 감각과 객관적 수면은 다를 수 있습니다. 400mg을 취침 6시간 전에 먹어도 수면 시간이 1시간 이상 줄었다는 연구가 있고, 참가자 본인은 그 방해를 잘 느끼지 못했습니다. 잘 자는 느낌만으로 판단하지 않는 편이 좋습니다."}},
+    {"@type": "Question", "name": "임산부의 카페인 반감기는 왜 긴가요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "임신 중에는 카페인을 분해하는 간 효소(CYP1A2)의 활성이 떨어져 반감기가 평균 8시간 이상 길어지고, 임신 후기에는 15시간 안팎까지 늘어날 수 있습니다. 그래서 같은 양을 마셔도 몸에 더 오래 남으며, 식약처는 임산부 하루 권고량을 300mg 이하로 안내합니다."}},
+    {"@type": "Question", "name": "카페인을 마시면 왜 잠이 안 오나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "카페인은 뇌에서 졸음을 유발하는 아데노신이 수용체에 붙는 것을 막습니다. 아데노신은 깨어 있는 동안 쌓이는데, 그 작용이 차단되면 졸음 신호가 전달되지 않아 잠드는 데 걸리는 시간이 길어지고 깊은 잠이 줄어듭니다."}},
+    {"@type": "Question", "name": "물을 많이 마시면 카페인이 빨리 빠지나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "물을 마시는 것은 수분 보충과 소변량에는 도움이 되지만, 카페인 농도를 결정하는 것은 주로 간의 대사 속도입니다. 반감기를 크게 앞당기지는 못합니다."}},
+    {"@type": "Question", "name": "이 앱이 계산한 시간을 그대로 믿어도 되나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "앱의 숫자는 1차 반감기 모델에 나이·체중·민감도 보정을 더한 추정치입니다. 개인의 유전 형질, 복용 중인 약, 간 기능, 흡연·임신 여부에 따라 실제와 크게 달라질 수 있으므로 의학적 진단이나 처방 대신 참고용으로만 사용하세요."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#doc">본문으로 건너뛰기</a>
+
+<header class="doc-bar">
+  <a class="doc-brand" href="index.html">C·H·N·O <span>카페인 수면 타이머</span></a>
+  <nav class="doc-nav" aria-label="사이트 메뉴">
+    <a class="doc-nav-app" href="index.html">타이머 열기</a>
+    <a href="guide.html" aria-current="page">가이드</a>
+    <a href="about.html">소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+  </nav>
+</header>
+
+<main class="doc" id="doc">
+  <div class="doc-head">
+    <p class="eyebrow">Caffeine &amp; Sleep Guide</p>
+    <h1>카페인 반감기와 수면 가이드</h1>
+    <p class="lede">
+      “지금 몇 시까지 마시면 잘 잘 수 있을까?”에 답하려면 세 가지가 필요합니다.
+      카페인이 몸에서 빠져나가는 속도(반감기), 하루에 넘지 말아야 하는 양, 그리고 내 몸의 기준값입니다.
+      이 페이지는 C·H·N·O 타이머가 화면에 띄우는 숫자가 무엇을 근거로 만들어지는지, 어디까지 믿을 수 있고
+      어디서 틀릴 수 있는지를 정리한 참고 문서입니다.
+    </p>
+    <p class="doc-meta">최종 갱신 2026년 12월 8일 · 작성 AIorSI · 의학적 진단·처방이 아닌 참고 정보</p>
+  </div>
+
+  <nav class="doc-toc" aria-label="목차">
+    <p>목차</p>
+    <ol>
+      <li><a href="#s1">카페인은 몸에서 어떻게 빠져나가나</a></li>
+      <li><a href="#s2">반감기를 바꾸는 조건들</a></li>
+      <li><a href="#s3">하루 최대 섭취 권고량</a></li>
+      <li><a href="#s4">숙면 컷오프 계산법</a></li>
+      <li><a href="#s5">한국 시판 음료 카테고리별 특징</a></li>
+      <li><a href="#s6">흔한 오해 6가지</a></li>
+      <li><a href="#s7">자주 묻는 질문</a></li>
+      <li><a href="#s8">참고 자료와 면책</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">01</span>카페인은 몸에서 어떻게 빠져나가나</h2>
+    <p>
+      카페인은 마신 뒤 약 45분에서 2시간 사이에 혈중 농도가 가장 높아지고, 그 뒤로는 서서히 줄어듭니다.
+      이때 줄어드는 속도를 한 숫자로 요약한 것이 <strong>반감기(half-life)</strong>입니다.
+      반감기가 5시간이라는 말은 <em>5시간마다 몸에 남은 카페인이 정확히 절반이 된다</em>는 뜻입니다.
+    </p>
+    <p>
+      성인의 카페인 반감기는 대개 <strong>3~7시간</strong> 범위에 있고, 평균은 4~5시간쯤으로 보고됩니다.
+      이 앱의 기본값 5시간도 그 중앙값에서 출발합니다. 100mg을 마셨다면 이렇게 남습니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>반감기 5시간·100mg 섭취 기준 잔량 추정</caption>
+        <thead>
+          <tr><th>마신 뒤</th><th>몸에 남은 양</th><th>처음의</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1시간</td><td>약 87mg</td><td>87%</td></tr>
+          <tr><td>5시간</td><td>약 50mg</td><td>50%</td></tr>
+          <tr><td>10시간</td><td>약 25mg</td><td>25%</td></tr>
+          <tr><td>15시간</td><td>약 12.5mg</td><td>12.5%</td></tr>
+          <tr><td>20시간</td><td>약 6.3mg</td><td>6.3%</td></tr>
+          <tr><td>25시간</td><td>약 3.1mg</td><td>3.1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      여기서 자주 생기는 오해가 “반감기가 5시간이니 10시간이면 0이 된다”입니다. 10시간 뒤에도 처음의
+      4분의 1이 남아 있고, 거의 다 빠지려면 <strong>4~5반감기(20~25시간)</strong>이 걸립니다.
+      오후 3시에 마신 커피가 다음 날 아침까지 흔적을 남기는 이유입니다.
+    </p>
+    <p>
+      카페인은 간의 <strong>CYP1A2</strong>라는 효소가 90% 이상을 분해합니다. 파라잔틴 같은 대사물로 바뀐 뒤
+      소변으로 나가는데, 문제는 이 효소의 활동이 사람마다, 그리고 같은 사람이라도 상황에 따라 크게 달라진다는 점입니다.
+      앱이 나이·체중·민감도로 반감기를 보정하는 것도 이 차이를 조금이라도 따라가 보려는 시도입니다.
+    </p>
+    <div class="note">
+      <p><strong>모델의 한계</strong> — 앱은 카페인이 항상 비례해서 줄어든다고(1차 소실) 가정합니다. 실제로는 아주 많은 양을
+      한꺼번에 마시면 대사가 포화되어 예상보다 오래 남을 수 있고, 음식과 함께 마시면 흡수가 느려져 최고 농도가 늦게 나타납니다.</p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>반감기를 바꾸는 조건들</h2>
+    <p>
+      “카페인에 강한 사람”과 “한 잔에도 밤을 새는 사람”의 차이는 의지가 아니라 대사 속도입니다.
+      아래 표는 문헌에서 확인되는 대표적인 요인과 대략적인 크기입니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>카페인 반감기에 영향을 주는 요인</caption>
+        <thead>
+          <tr><th>요인</th><th>영향</th><th>대략적인 크기</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>연령</strong></td><td>신생아는 효소가 미성숙해 매우 길고, 성인이 되면 성인 범위로 내려옵니다. 고령자는 간 혈류·효소 활성 감소로 다소 길어질 수 있습니다.</td><td>신생아 65~130시간 · 성인 3~7시간</td></tr>
+          <tr><td><strong>체중</strong></td><td>반감기 자체보다 <em>농도(mg/kg)</em>에 크게 작용합니다. 같은 150mg도 50kg과 90kg에서 느끼는 세기가 다릅니다. 체지방 비율이 높으면 반감기가 조금 길어지는 경향이 있습니다.</td><td>농도 차이는 체중에 반비례</td></tr>
+          <tr><td><strong>유전(CYP1A2)</strong></td><td>효소 활성이 타고난 빠른 형과 느린 형으로 나뉩니다.</td><td>개인차의 큰 부분</td></tr>
+          <tr><td><strong>흡연</strong></td><td>간 효소가 유도되어 카페인이 더 빨리 빠집니다.</td><td>반감기 최대 절반까지 단축</td></tr>
+          <tr><td><strong>경구피임약</strong></td><td>같은 효소를 쓰는 호르몬이 대사를 늦춥니다.</td><td>반감기 약 2배(예: 5.4→7.9시간)</td></tr>
+          <tr><td><strong>임신</strong></td><td>임신이 진행될수록 CYP1A2 활성이 떨어집니다.</td><td>평균 8시간 이상 증가, 후기 15~18시간</td></tr>
+          <tr><td><strong>간 질환</strong></td><td>대사 능력 자체가 떨어집니다.</td><td>중증에서는 수십 시간 이상</td></tr>
+          <tr><td><strong>함께 먹는 약</strong></td><td>플루복사민·시프로플록사신 등 CYP1A2를 억제하는 약은 카페인을 오래 남깁니다.</td><td>약에 따라 다름</td></tr>
+          <tr><td><strong>다량의 음주</strong></td><td>대사가 느려지고 수면의 질도 함께 떨어집니다.</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      그래서 앱의 설정에는 <strong>반감기 직접 조정</strong>이 있습니다. 임신 중이거나 경구피임약을 복용한다면
+      기본 5시간을 8~10시간으로 올려 두는 것이 실제에 더 가깝습니다. 반대로 흡연자라면 조금 줄여 잡을 수 있습니다.
+      나이 보정은 19세 미만 0.92, 19~49세 1.0, 50~64세 1.1, 65세 이상 1.2배를 곱하는 방식입니다.
+    </p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>하루 최대 섭취 권고량</h2>
+    <p>
+      식품의약품안전처는 카페인을 하루 동안 이 이상 마시지 않도록 권고하는 <strong>최대 일일 섭취 권고량</strong>을
+      대상별로 나눠 안내합니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>식약처 카페인 최대 일일 섭취 권고량</caption>
+        <thead>
+          <tr><th>대상</th><th>권고량</th><th>예시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>성인</strong></td><td>400mg 이하</td><td>아메리카노 355ml 약 2.6잔</td></tr>
+          <tr><td><strong>임산부</strong></td><td>300mg 이하</td><td>아메리카노 355ml 약 2잔</td></tr>
+          <tr><td><strong>어린이·청소년</strong></td><td>체중 1kg당 2.5mg 이하</td><td>50kg 125mg · 60kg 150mg · 70kg 175mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      권고량은 “이 정도까지는 대체로 안전하다”는 선이지, 모두에게 쾌적한 양은 아닙니다. 같은 양이라도 두근거림,
+      두통, 불안, 수면 장애가 나타나면 권고량 이내라도 줄이거나 멈춰야 합니다. 식약처도 늦은 오후나 저녁에는
+      카페인 섭취를 자제할 것을 함께 안내합니다.
+    </p>
+    <h3>카페인은 커피에만 있지 않습니다</h3>
+    <p>
+      하루 총량을 셀 때 빠뜨리기 쉬운 것이 녹차, 홍차, 콜라, 초콜릿, 커피 우유, 에너지 젤리, 일부 진통제입니다.
+      예를 들어 점심에 아메리카노 150mg, 오후에 콜라 500ml 46mg, 저녁에 초콜릿과 녹차 30mg을 더하면
+      226mg이 됩니다. 여기에 밤 9시 에너지드링크 한 캔(100mg)을 더하면 326mg으로, 성인 권고량의 82%에 이릅니다.
+    </p>
+    <div class="caution">
+      <p><strong>청소년의 경우</strong> — 55kg이라면 하루 137.5mg이 상한입니다. 355ml 에너지드링크 한 캔(100mg)은
+      이미 하루 허용량의 73%이고, 여기에 믹스커피 한 봉(69mg)을 더하면 넘습니다.</p>
+    </div>
+    <p>
+      앱은 나이와 몸무게로 이 상한을 계산해 게이지로 보여 주고, 한 잔을 기록할 때 상한을 넘거나 취침 시각에
+      기준을 넘으면 기록 전에 한 번 막아 세웁니다.
+    </p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>숙면 컷오프 계산법</h2>
+    <p>
+      “숙면 가능 시각”은 두 가지를 정하면 계산됩니다. <strong>내 잔량</strong>과 <strong>내 임계값</strong>입니다.
+      잔량은 마신 양과 시간으로, 임계값은 몸무게와 민감도로 정합니다.
+    </p>
+    <div class="formula">C(t) = Σ Ci · 0.5^( (t − ti) / t½ )
+<span class="cap">Ci = 각 음료의 카페인(mg), ti = 마신 시각, t½ = 유효 반감기(시간). 여러 잔은 각각 감쇠해 더합니다.</span></div>
+    <div class="formula">임계값 = 몸무게(kg) × 민감도 계수
+<span class="cap">민감 0.5 · 보통 0.7 · 둔감 1.0 mg/kg. 70kg·보통이면 49mg이 숙면 임계값입니다.</span></div>
+    <p>
+      여러 잔이 섞이면 식을 손으로 풀기 어려워지므로 앱은 이분법으로 “잔량이 임계값 이하로 처음 내려가는 시각”을
+      찾습니다. 임계값을 조금 넘는 상태에서 잠들면 잠드는 데 오래 걸리거나 중간에 깨기 쉽다는 것이 이 기준의 근거입니다.
+    </p>
+
+    <h3>계산 예시 1 — 70kg·30대·보통 민감도, 오후 3시 아메리카노 150mg</h3>
+    <ul class="list">
+      <li>임계값 = 70 × 0.7 = <strong>49mg</strong>, 유효 반감기 = <strong>5시간</strong></li>
+      <li>150 × 0.5<sup>t/5</sup> ≤ 49 가 되는 t ≈ 8.1시간</li>
+      <li>→ <strong>23시 05분</strong>부터 숙면 구간, 23시 30분 취침이면 그때 잔량 약 46mg으로 ‘안전’</li>
+    </ul>
+
+    <h3>계산 예시 2 — 62kg·20대·민감, 오후 1시 그란데 라떼 225mg</h3>
+    <ul class="list">
+      <li>임계값 = 62 × 0.5 = <strong>31mg</strong></li>
+      <li>225 × 0.5<sup>t/5</sup> ≤ 31 가 되는 t ≈ 14.3시간</li>
+      <li>→ 다음 날 <strong>새벽 3시 20분 무렵</strong>에야 기준 아래로 내려갑니다. 이 경우 자정 취침은 ‘위험’ 판정입니다.</li>
+    </ul>
+
+    <h3>계산 예시 3 — 55kg 고등학생, 오후 4시 에너지드링크 100mg</h3>
+    <ul class="list">
+      <li>하루 권고량 = 55 × 2.5 = <strong>137.5mg</strong>, 임계값 = 55 × 0.7 = <strong>38.5mg</strong></li>
+      <li>19세 미만 보정으로 유효 반감기 = 5.0 × 0.92 = <strong>4.6시간</strong></li>
+      <li>100 × 0.5<sup>t/4.6</sup> ≤ 38.5 가 되는 t ≈ 6.3시간 → <strong>22시 20분</strong> 이후 숙면</li>
+    </ul>
+
+    <p>
+      같은 150mg이라도 임계값이 낮은 사람에게는 훨씬 오래 걸립니다. 아래 표는 70kg·보통 민감도(임계값 49mg,
+      반감기 5시간) 기준으로, 잔량이 임계값 아래로 내려가는 데 걸리는 시간을 정리한 것입니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>70kg·보통 민감도 기준, 취침 몇 시간 전까지 마셔야 할까</caption>
+        <thead>
+          <tr><th>카페인 양</th><th>예시 음료</th><th>임계값 아래로 내려가기까지</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>100mg</td><td>에너지드링크 355ml</td><td>약 5시간 10분</td></tr>
+          <tr><td>150mg</td><td>아메리카노 Tall 355ml</td><td>약 8시간</td></tr>
+          <tr><td>200mg</td><td>아메리카노 Grande 473ml</td><td>약 10시간 10분</td></tr>
+          <tr><td>250mg</td><td>콜드브루 Venti 591ml</td><td>약 11시간 45분</td></tr>
+          <tr><td>300mg</td><td>아메리카노 Venti 591ml</td><td>약 13시간</td></tr>
+          <tr><td>372mg</td><td>투썸 아메리카노 ICE Max 591ml</td><td>약 14시간 40분</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p><strong>6시간 규칙</strong> — 수면 연구에서는 400mg의 카페인을 취침 <em>6시간 전</em>에 먹어도 객관적 수면 시간이
+      1시간 이상 줄었고, 참가자 본인은 그 방해를 잘 느끼지 못했습니다. “마지막 한 잔은 취침 6시간 전까지”는
+      최소선으로 기억해 두면 좋습니다. 임계값이 높은 사람은 이보다 늦게 마셔도 괜찮지만, 반대로 민감한 사람은
+      8~10시간을 비워야 편안합니다.</p>
+    </div>
+
+    <h3>앱에서 확인하는 방법</h3>
+    <ol class="list">
+      <li>설정(⚙)에서 나이·몸무게·민감도·취침 예정 시각을 정합니다.</li>
+      <li>음료를 눌러 기록하면 상단 카드에 지금 잔량과 <strong>숙면 안전까지 남은 시간</strong>이 표시됩니다.</li>
+      <li>아직 마시지 않았다면 검색해서 음료를 고른 뒤 <em>그래도 마시고 타이머 시작</em> 전에 표시되는 취침 시각 예상치를 확인하세요.</li>
+    </ol>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>한국 시판 음료 카테고리별 특징</h2>
+    <p>
+      앱에 들어 있는 63개 음료·122개 사이즈를 카테고리별로 묶어 보면, 같은 “한 잔”이라도 카페인 차이가
+      몇 배씩 나는 것을 볼 수 있습니다. 아래 값은 브랜드 공식 영양정보와 제품 라벨을 기준으로 정리한 것입니다.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>카테고리별 카페인 범위 (2026년 12월 기준 DB)</caption>
+        <thead>
+          <tr><th>카테고리</th><th>한 잔·한 캔 기준</th><th>100ml당</th><th>포인트</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>프랜차이즈 아메리카노</strong></td>
+            <td>114~372mg</td>
+            <td>약 32~63mg</td>
+            <td>사이즈가 곧 카페인입니다. 591ml 한 잔이 400mg의 90%를 넘기도 합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>콜드브루</strong></td>
+            <td>104~360mg</td>
+            <td>약 20~71mg</td>
+            <td>브랜드에 따라 아메리카노보다 진하기도, 묽기도 합니다. 캔 제품 중에는 470ml 333mg처럼 높은 농도도 있습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>캔·병 커피(RTD)</strong></td>
+            <td>약 80~333mg</td>
+            <td>약 30~71mg</td>
+            <td>라떼류도 커피 성분이 그대로라 카페인이 적지 않습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>에너지드링크</strong></td>
+            <td>60~200mg</td>
+            <td>약 20~40mg</td>
+            <td>250ml 캔은 아메리카노보다 적을 수 있지만, 500ml 대용량은 커피 한 잔을 넘습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>밀크티·홍차</strong></td>
+            <td>106~163mg</td>
+            <td>약 23~27mg</td>
+            <td>홍차 베이스는 카페인이 있습니다. 타로 밀크티처럼 0mg인 제품도 있어 베이스 확인이 필요합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>디카페인</strong></td>
+            <td>7.8~20mg</td>
+            <td>1~3mg</td>
+            <td>0이 아닙니다. 일반 커피의 10분의 1 수준으로 이해하면 됩니다.</td>
+          </tr>
+          <tr>
+            <td><strong>녹차·콜라·탄산</strong></td>
+            <td>23~115mg</td>
+            <td>6~23mg</td>
+            <td>콜라는 500ml에 46mg 정도. 양이 많아 총량으로는 무시하기 어렵습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>기준값</strong></td>
+            <td>에스프레소 1샷 75mg<br>커피믹스 1봉 69mg</td>
+            <td>—</td>
+            <td>작은 양처럼 보여도 하루 여러 번 마시면 빠르게 쌓입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      참고로 국내 표시기준은 액체 식품 1ml당 카페인 0.15mg(100ml당 15mg) 이상이면 <strong>“고카페인 함유”</strong>와
+      총카페인 함량을 표시하도록 합니다. 위 표의 대부분 음료가 이 기준을 넘기 때문에, 포장 뒷면의 “총카페인 함량”을
+      확인하는 습관이 가장 정확합니다.
+    </p>
+    <p>
+      브랜드별 출처와 값의 신뢰도(<em>official / label / mfds / secondary / estimated</em>)는 저장소의
+      <a href="https://github.com/jjoljjol/C-H-N-O-Timer/blob/main/DATA-SOURCES.md" target="_blank" rel="noopener">DATA-SOURCES.md</a>에
+      정리되어 있습니다.
+    </p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>흔한 오해 6가지</h2>
+    <h3>1. “디카페인이면 카페인 0”</h3>
+    <p>
+      국내 기준에서 디카페인 표시는 <strong>카페인을 90% 이상 제거</strong>했다는 뜻입니다. 스타벅스 디카페인 카페
+      아메리카노는 Tall 10mg·Grande 15mg·Venti 20mg으로 표기됩니다. 민감한 사람이 밤에 두 잔을 마시면
+      무시할 수 없는 양이 됩니다.
+    </p>
+    <h3>2. “콜드브루는 항상 더 진하다”</h3>
+    <p>
+      추출 방식이 다를 뿐, 총량은 사이즈가 결정합니다. 메가MGC커피의 경우 ICE 기준 아메리카노(710ml, 199.7mg)가
+      콜드브루(591ml, 156.4mg)보다 오히려 많습니다. 반대로 조지아 크래프트 콜드브루 블랙(470ml, 333mg)처럼
+      100ml당 70mg이 넘는 제품도 있습니다. 브랜드별 표를 봐야 합니다.
+    </p>
+    <h3>3. “밀크티·녹차는 카페인이 없다”</h3>
+    <p>
+      홍차 베이스 밀크티는 카페인이 있습니다. 공차 블랙 밀크티는 ICED L 128mg으로 아메리카노 한 잔에 가깝습니다.
+      반대로 타로 밀크티는 홍차가 들어가지 않아 0mg입니다. “차 종류”가 아니라 “베이스”를 봐야 합니다.
+    </p>
+    <h3>4. “에너지드링크가 커피보다 세다”</h3>
+    <p>
+      250ml 캔 한 개는 60~70mg으로 아메리카노 355ml(150mg)보다 적습니다. 다만 500ml 대용량은 140~200mg까지
+      올라가고, 당과 탄산 때문에 빠르게 마시게 되어 체감이 강할 수 있습니다.
+    </p>
+    <h3>5. “잘 자니까 나는 괜찮다”</h3>
+    <p>
+      카페인은 잠드는 시간을 늘리고 깊은 잠을 줄이는데, 본인이 그 변화를 잘 인지하지 못한다는 연구 결과가 있습니다.
+      수면 시간과 다음 날 컨디션을 며칠 기록해 보면 감각보다 정확합니다.
+    </p>
+    <h3>6. “물을 많이 마시면 빨리 빠진다”</h3>
+    <p>
+      수분 보충은 도움이 되지만 카페인 농도를 결정하는 것은 간 대사 속도입니다. 반감기를 앞당기는 가장 확실한
+      방법은 마시는 시각과 양을 조절하는 것입니다.
+    </p>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>카페인 반감기가 5시간이면 10시간 뒤에는 몸에 남아 있지 않나요?</summary>
+        <div class="faq-a">
+          <p>아닙니다. 반감기는 “절반이 빠져나가는 시간”이므로 5시간마다 잔량이 절반이 됩니다. 100mg을 마시면
+            5시간 뒤 50mg, 10시간 뒤 25mg, 15시간 뒤 12.5mg이 남습니다. 거의 0이 되려면 4~5반감기,
+            즉 20~25시간이 걸립니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>디카페인 커피는 카페인이 정말 0인가요?</summary>
+        <div class="faq-a">
+          <p>0이 아닙니다. 국내 표시기준상 카페인을 90% 이상 제거하면 “디카페인”으로 표시할 수 있습니다.
+            스타벅스 디카페인 카페 아메리카노는 Tall 10mg·Grande 15mg·Venti 20mg으로 표기되며,
+            일반 아메리카노(150mg)의 10분의 1 수준입니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>하루 400mg은 커피 몇 잔인가요?</summary>
+        <div class="faq-a">
+          <p>스타벅스 카페 아메리카노 Tall(355ml, 150mg)이면 약 2.6잔입니다. 다만 투썸플레이스 아메리카노
+            ICE Max(591ml, 372mg)처럼 큰 사이즈는 한 잔으로 400mg의 93%를 채우므로, 잔 수보다 총 mg으로
+            세는 편이 안전합니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>저녁에 커피를 마셔도 잘 자는데 괜찮은 건가요?</summary>
+        <div class="faq-a">
+          <p>주관적 감각과 객관적 수면은 다를 수 있습니다. 400mg을 취침 6시간 전에 먹어도 수면 시간이 1시간 이상
+            줄었다는 연구가 있고, 참가자 본인은 그 방해를 잘 느끼지 못했습니다. “잘 잔다”는 느낌만으로 판단하지
+            않는 편이 좋습니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>임산부의 카페인 반감기는 왜 긴가요?</summary>
+        <div class="faq-a">
+          <p>임신 중에는 카페인을 분해하는 간 효소(CYP1A2)의 활성이 떨어져 반감기가 평균 8시간 이상 길어지고,
+            임신 후기에는 15시간 안팎까지 늘어날 수 있습니다. 같은 양을 마셔도 몸에 더 오래 남기 때문에
+            식약처는 임산부 하루 권고량을 300mg 이하로 안내합니다. 앱 설정에서 반감기를 8~10시간으로
+            올려 두면 더 보수적으로 계산됩니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>카페인을 마시면 왜 잠이 안 오나요?</summary>
+        <div class="faq-a">
+          <p>카페인은 뇌에서 졸음을 유발하는 아데노신이 수용체에 붙는 것을 막습니다. 아데노신은 깨어 있는 동안
+            쌓이는데 그 작용이 차단되면 졸음 신호가 전달되지 않아 잠드는 데 걸리는 시간이 길어지고 깊은 잠이
+            줄어듭니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>물을 많이 마시면 카페인이 빨리 빠지나요?</summary>
+        <div class="faq-a">
+          <p>물은 수분 보충과 소변량에는 도움이 되지만, 카페인 농도를 결정하는 것은 주로 간의 대사 속도입니다.
+            반감기를 크게 앞당기지는 못합니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>이 앱이 계산한 시간을 그대로 믿어도 되나요?</summary>
+        <div class="faq-a">
+          <p>앱의 숫자는 1차 반감기 모델에 나이·체중·민감도 보정을 더한 추정치입니다. 개인의 유전 형질, 복용 중인
+            약, 간 기능, 흡연·임신 여부에 따라 실제와 크게 달라질 수 있으므로 의학적 진단이나 처방 대신 참고용으로만
+            사용하세요.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>참고 자료와 면책</h2>
+    <p>이 페이지의 수치는 다음 자료를 기준으로 정리했습니다. 세부 값과 브랜드별 출처는 저장소 문서에 있습니다.</p>
+    <ul class="list">
+      <li>식품의약품안전처, 「카페인 함유 식품 섭취 시 주의하세요」 보도자료(2026. 10. 20) — 대상별 최대 일일 섭취 권고량</li>
+      <li>식품안전나라, 카페인 일일 섭취권장량 안내</li>
+      <li>「식품등의 표시기준」·「식품 등의 표시·광고에 관한 법률 시행규칙」 — 고카페인 함유 표시(1ml당 0.15mg 이상), 디카페인 표시(90% 이상 제거)</li>
+      <li>Temple JL et al., <em>The Safety of Ingested Caffeine: A Comprehensive Review</em>, Frontiers in Psychiatry, 2017 — 반감기 3~7시간, 흡연·경구피임약·임신의 영향</li>
+      <li>Drake C et al., <em>Caffeine Effects on Sleep Taken 0, 3, or 6 Hours before Going to Bed</em>, J Clin Sleep Med, 2013 — 취침 6시간 전 400mg에서도 수면 시간 감소</li>
+      <li>van Dam RM, Hu FB, Willett WC, <em>Coffee, Caffeine, and Health</em>, NEJM, 2020</li>
+      <li>Food Standards Australia New Zealand, <em>Safety assessment of caffeine</em>(2026) — 반감기 3~7시간, 임신 중 변화</li>
+    </ul>
+    <div class="caution">
+      <p><strong>면책</strong> — 이 문서와 앱은 의학적 진단·치료·처방을 제공하지 않습니다. 카페인 대사는 개인차가 크고,
+      심장 질환·수면 장애·불안 장애·간 질환이 있거나 임신 중이라면 의료진과 상담하세요. 어린이·청소년, 임산부,
+      카페인에 민감한 사람은 제품 포장의 총카페인 함량을 확인하고 섭취를 줄이는 것이 좋습니다.</p>
+    </div>
+
+    <nav class="next-links" aria-label="다음 문서">
+      <a href="index.html">타이머로 돌아가기<span>내 몸무게와 취침 시각으로 바로 계산</span></a>
+      <a href="about.html">서비스 소개<span>데이터 출처 기준과 문의처</span></a>
+      <a href="privacy.html">개인정보처리방침<span>localStorage 저장 원칙</span></a>
+    </nav>
+  </section>
+
+  <footer class="doc-foot">
+    <nav class="foot-links" aria-label="사이트 정보">
+      <a href="index.html">타이머</a>
+      <a href="guide.html">가이드</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+    </nav>
+    <p>C·H·N·O Timer · AIorSI 프로젝트 · MIT License</p>
+    <p>문의 <a href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a> · 의학적 조언이 아닙니다.</p>
+  </footer>
+</main>
+</body>
+</html>

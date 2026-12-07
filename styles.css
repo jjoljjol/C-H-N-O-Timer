@@ -663,6 +663,24 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   color: var(--text-3);
 }
 .site-foot .foot-dim { margin-top: 4px; color: var(--text-3); opacity: 0.75; }
+.site-foot .foot-note { margin: 0; }
+.site-foot .foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+}
+.site-foot .foot-links a {
+  color: var(--text-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-foot .foot-links a:hover {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .link-btn {
   border: 0;
   background: none;
@@ -672,6 +690,35 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* ── 가이드로 이어지는 카드 링크 ─────────────────────────── */
+.guide-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 1px solid var(--line-soft);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.guide-link:hover { border-color: color-mix(in srgb, var(--amber) 45%, var(--line)); text-decoration: none; }
+.guide-link-tag {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 15%, transparent);
+}
+.guide-link-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.guide-link-text strong { font-size: 13.5px; font-weight: 700; }
+.guide-link-text span { font-size: 11.5px; color: var(--text-3); line-height: 1.5; }
+.guide-link-arrow { margin-left: auto; color: var(--text-3); font-size: 15px; }
 
 /* ── 미니 타이머 (스크롤 시) ──────────────────────────────── */
 .mini-timer {
@@ -960,12 +1007,12 @@ input[type="range"]::-moz-range-thumb {
 
 /* ── 데스크톱 ───────────────────────────────────────────── */
 @media (min-width: 960px) {
-  :root { --topbar-h: 64px; }
+  :root { --topbar-h: 64px; --foot-h: 54px; }
 
   body { overflow: hidden; }
 
   .layout {
-    height: calc(100dvh - var(--topbar-h) - var(--sat));
+    height: calc(100dvh - var(--topbar-h) - var(--sat) - var(--foot-h));
     grid-template-columns: minmax(340px, 0.92fr) minmax(420px, 1.08fr);
     grid-template-rows: minmax(0, 1fr);
     grid-template-areas: "side list";
@@ -998,7 +1045,31 @@ input[type="range"]::-moz-range-thumb {
   .search-row { position: static; background: none; padding: 0 0 10px; }
   .beverage-list { overflow-y: auto; padding-right: 4px; margin-right: -4px; flex: 1 1 auto; min-height: 0; }
 
-  .site-foot { display: none; }
+  /* 데스크톱: 한 줄짜리 푸터 내비게이션 (법정·안내 페이지 링크) */
+  .site-foot {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: none;
+    height: var(--foot-h);
+    margin: 0;
+    padding: 0 18px calc(0px + var(--sab));
+    border-top: 1px solid var(--line-soft);
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--text-3);
+    overflow: hidden;
+  }
+  .site-foot .foot-links { margin: 0; flex: none; gap: 6px 14px; }
+  .site-foot .foot-note {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .site-foot .foot-dim { flex: none; margin: 0; white-space: nowrap; }
 
   .mini-timer { display: none; }
 
