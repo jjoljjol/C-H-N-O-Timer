@@ -440,7 +440,11 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   padding: 2px 2px 8px;
   font-size: 11.5px;
   color: var(--text-3);
+  position: relative;
+  z-index: 1;
 }
+.list-head-actions { display: flex; align-items: center; gap: 4px; }
+.chips { position: relative; z-index: 2; }
 .text-btn {
   border: 0;
   background: none;
@@ -951,12 +955,12 @@ input[type="range"]::-moz-range-thumb {
   .layout {
     height: calc(100dvh - var(--topbar-h) - var(--sat));
     grid-template-columns: minmax(340px, 0.92fr) minmax(420px, 1.08fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
     grid-template-areas:
       "timer list"
       "log list";
     align-items: start;
-    padding: 16px 18px 12px;
+    padding: 16px 18px 14px;
     gap: 16px;
   }
 
@@ -968,26 +972,12 @@ input[type="range"]::-moz-range-thumb {
     display: flex;
     flex-direction: column;
   }
-  .log-panel { grid-area: log; align-self: stretch; min-height: 0; overflow-y: auto; }
+  .log-panel { grid-area: log; min-height: 0; max-height: 34vh; overflow-y: auto; }
 
   .search-row { position: static; background: none; padding: 0 0 10px; }
   .beverage-list { overflow-y: auto; padding-right: 4px; margin-right: -4px; flex: 1 1 auto; min-height: 0; }
 
-  .site-foot {
-    position: fixed;
-    bottom: 4px;
-    left: 18px;
-    right: 18px;
-    padding: 0;
-    display: flex;
-    gap: 16px;
-    justify-content: space-between;
-    pointer-events: none;
-    z-index: 2;
-  }
-  .site-foot p { max-width: 52%; }
-  .site-foot .link-btn { pointer-events: auto; }
-  .site-foot .foot-dim { text-align: right; }
+  .site-foot { display: none; }
 
   .mini-timer { display: none; }
 

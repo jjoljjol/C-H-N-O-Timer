@@ -19,7 +19,7 @@
     briefing: 'chno.briefing.v1',
     celebrated: 'chno.celebrated.v1',
     warned: 'chno.warned.v1'
-  };;
+  };
 
   /* ── 제휴 · 광고 슬롯 ──────────────────────────────────────────
      섭취 가드 모달의 "대신 이건 어때요" 아래에 들어가는 자리다.
@@ -84,7 +84,7 @@
     modalOpen: false,
     sheetOpen: false,
     audio: null
-  };;
+  };
 
   // ── 작은 도우미 ─────────────────────────────────────────────
   function $(sel) { return document.querySelector(sel); }
@@ -255,14 +255,12 @@
 
   // ── 렌더: 음료 목록 ───────────────────────────────────────
   function variantSummary(item) {
+    if (item.variants.length === 1) return item.variants[0].label;
     var volumes = item.variants.map(function (v) { return v.volume_ml; });
     var minV = Math.min.apply(null, volumes);
     var maxV = Math.max.apply(null, volumes);
-    var parts = [];
-    parts.push(item.variants.length === 1
-      ? item.variants[0].volume_ml + 'ml'
-      : (minV === maxV ? minV + 'ml' : minV + '~' + maxV + 'ml') + ' · ' + item.variants.length + '가지');
-    return parts.join('');
+    var size = minV === maxV ? minV + 'ml' : minV + '~' + maxV + 'ml';
+    return size + ' · ' + item.variants.length + '가지';
   }
 
   function rowHtml(item) {
@@ -271,8 +269,9 @@
     var fav = state.favorites.has(item.id);
     var last = state.lastVariant[item.id];
     var mgText;
-    if (single) {
-      mgText = '<b>≈' + (isEstimated(item) ? '' : '') + Math.round(range.min) + '</b><span>mg</span>';
+    var approx = single && isEstimated(item) ? '≈' : '';
+    if (single || Math.round(range.min) === Math.round(range.max)) {
+      mgText = '<b>' + approx + Math.round(range.min) + '</b><span>mg</span>';
     } else {
       mgText = '<b>' + Math.round(range.min) + '–' + Math.round(range.max) + '</b><span>mg</span>';
     }
@@ -413,7 +412,7 @@
       ? '지금 안전'
       : (c.minutes === Infinity ? '48시간 내 불가' : C.formatDuration(c.minutes));
     $('#safe-clock').textContent = c.total <= c.threshold
-      ? '지금'
+      ? C.formatClock(c.now)
       : (c.safeAt === Infinity ? '—' : C.formatClock(c.safeAt));
     $('#threshold-label').textContent = Math.round(c.threshold) + 'mg';
 
@@ -1024,16 +1023,26 @@
     openModal(html);
   }
 
-  function showSafeModal(c, isPreview) {
+  function showSafeModal(context, isPreview) {
     var p = state.profile;
     var limit = C.dailyLimitMg(p);
+    // 미리보기는 실제 잔량 대신 "기준을 막 통과한" 예시값을 쓴다
+    var c = isPreview
+      ? {
+          total: context.threshold * 0.7,
+          threshold: context.threshold,
+          dayTotal: Math.min(limit * 0.55, 240),
+          mgPerKgValue: (context.threshold * 0.7) / p.weightKg
+        }
+      : context;
     var pct = Math.round((c.dayTotal / Math.max(1, limit)) * 100);
     var html = '<div class="modal-card">' +
       '<div class="modal-icon" data-tone="mint" aria-hidden="true">✓</div>' +
-      '<p class="modal-kicker">' + (isPreview ? '알림 미리보기' : '숙면 안전 도달') + '</p>' +
+      '<p class="modal-kicker">' + (isPreview ? '알림 미리보기 · 예시 값' : '숙면 안전 도달') + '</p>' +
       '<h2 id="modal-title">숙면 안전 구간에 들어왔어요</h2>' +
       '<p class="modal-sub">체내 카페인 <b>' + Math.round(c.total) + 'mg</b> — 숙면 기준 ' +
-        Math.round(c.threshold) + 'mg 이하로 내려갔습니다. 이제 자도 깊은 잠을 크게 방해받지 않아요.</p>' +
+        Math.round(c.threshold) + 'mg 이하로 내려갔습니다. 이제 자도 깊은 잠을 크게 방해받지 않아요.' +
+        (isPreview ? ' (지금 기록이 아니라 <b>예시</b>로 보여드리는 화면입니다)' : '') + '</p>' +
       '<div class="limit-box">' +
         '<div><span class="k">오늘 마신 카페인</span><span class="v">' + Math.round(c.dayTotal) + '<small>mg</small></span></div>' +
         '<div><span class="k">내 1일 기준</span><span class="v">' + limit + '<small>mg</small></span></div>' +
@@ -1261,6 +1270,8 @@
     $('#btn-empty-custom').addEventListener('click', openCustomSheet);
     $('#btn-settings').addEventListener('click', openSettingsSheet);
     $('#btn-sources').addEventListener('click', openSourcesSheet);
+    var sourcesBtn2 = $('#btn-sources-2');
+    if (sourcesBtn2) sourcesBtn2.addEventListener('click', openSourcesSheet);
     $('#mini-add').addEventListener('click', function () {
       document.getElementById('beverages').scrollIntoView({ behavior: 'smooth', block: 'start' });
       window.setTimeout(function () { search.focus({ preventScroll: true }); }, 350);
