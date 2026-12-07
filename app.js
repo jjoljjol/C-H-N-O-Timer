@@ -1498,6 +1498,8 @@
 
   // ── 시작 ─────────────────────────────────────────────────
   async function init() {
+    var params = new URLSearchParams(window.location.search || '');
+    var isPreviewMode = params.get('preview') === '1';
     loadState();
     try {
       await loadData();
@@ -1512,9 +1514,11 @@
     startTick();
 
     // 첫 실행(또는 날짜가 바뀐 첫 실행)에는 부작용 브리핑을, 그게 아니면
-    // 취침 위험 안내를 한 번 보여준다.
-    var briefingShown = maybeShowBriefing();
-    if (!briefingShown) maybeLaunchWarning();
+    // 취침 위험 안내를 한 번 보여준다. (?preview=1 은 임베드·스크린샷용으로 건너뛴다)
+    if (!isPreviewMode) {
+      var briefingShown = maybeShowBriefing();
+      if (!briefingShown) maybeLaunchWarning();
+    }
     state.booted = true;
 
     // 설치 버튼 (이미 설치된 경우 숨김)

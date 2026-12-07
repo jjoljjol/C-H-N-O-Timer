@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>기기 미리보기 · C·H·N·O Timer</title>
+<style>
+  :root { color-scheme: dark light; }
+  body { margin: 0; font-family: -apple-system, "Malgun Gothic", sans-serif; background: #0d1218; color: #dbe6f2; }
+  h1 { font-size: 15px; font-weight: 700; padding: 16px 20px 6px; margin: 0; }
+  p.note { margin: 0; padding: 0 20px 14px; font-size: 12px; color: #8ba0b6; }
+  .stage { display: flex; flex-wrap: wrap; gap: 28px; padding: 0 20px 40px; align-items: flex-start; }
+  .device { background: #060a0e; border: 1px solid #23303d; border-radius: 26px; padding: 10px; }
+  .device.desktop { border-radius: 14px; }
+  .label { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #7d93aa; padding: 4px 6px 8px; }
+  iframe { border: 0; display: block; background: #0a0e13; border-radius: 18px; }
+  .device.desktop iframe { border-radius: 8px; }
+  .problems { margin: 0 20px 24px; padding: 10px 14px; border-radius: 10px; font-size: 12px;
+    background: #2a1216; border: 1px solid #5d2730; color: #ffb6c0; white-space: pre-wrap; }
+  .ok { background: #0e241c; border-color: #1e5c46; color: #8ff0cb; }
+</style>
+</head>
+<body>
+<h1>기기 미리보기 — 카페인 수면 타이머</h1>
+<p class="note">같은 앱을 두 뷰포트에서 동시에 띄워 반응형 동작을 확인하는 개발용 페이지입니다. (앱 자체는 <a href="../index.html" style="color:#8ff0cb">../index.html</a>)</p>
+<div class="stage">
+  <div class="device">
+    <div class="label">MOBILE · 390 × 844</div>
+    <iframe id="phone" src="../index.html?preview=1" width="390" height="844" title="모바일 미리보기"></iframe>
+  </div>
+  <div class="device desktop">
+    <div class="label">DESKTOP · 1280 × 800</div>
+    <iframe id="laptop" src="../index.html?preview=1" width="1280" height="800" title="데스크톱 미리보기"></iframe>
+  </div>
+</div>
+<div class="problems" id="problems">검사 중…</div>
+<script>
+  var frames = ['phone', 'laptop'];
+  var report = [];
+
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      frames.forEach(function (id) {
+        var frame = document.getElementById(id);
+        var lines = [];
+        try {
+          var win = frame.contentWindow;
+          var doc = frame.contentDocument;
+          var app = win.CHNOApp;
+          lines.push(id + ': viewport=' + win.innerWidth + 'x' + win.innerHeight);
+          lines.push('  CHNOApp=' + (app ? 'ok' : 'MISSING') +
+            ', data=' + (app && app.state.data ? app.state.data.items.length + ' items' : 'none'));
+          lines.push('  rows=' + doc.querySelectorAll('#beverage-list .drink').length +
+            ', chips=' + doc.querySelectorAll('#chips .chip').length +
+            ', briefOrModal=' + (doc.querySelector('#modal:not([hidden])') ? 'open' : 'closed'));
+          var overflowX = doc.documentElement.scrollWidth - win.innerWidth;
+          lines.push('  horizontal overflow=' + overflowX + 'px');
+          var mobileLayout = win.matchMedia('(min-width: 960px)').matches ? 'desktop(2col)' : 'mobile(1col)';
+          lines.push('  layout=' + mobileLayout);
+          if (overflowX > 1) report.push(lines.join('\n'));
+          if (!app || !app.state.data) report.push(lines.join('\n'));
+        } catch (error) {
+          report.push(id + ': 접근 실패 — ' + error.message);
+        }
+        console.log(lines.join('\n'));
+      });
+      var el = document.getElementById('problems');
+      if (report.length) {
+        el.textContent = '문제 발견:\n' + report.join('\n\n');
+      } else {
+        el.className = 'problems ok';
+        el.textContent = '✓ 두 뷰포트 모두 정상 렌더링 (앱 초기화·DB 로드·가로 넘침 없음)';
+      }
+    }, 1800);
+  });
+</script>
+</body>
+</html>
