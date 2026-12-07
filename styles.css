@@ -983,6 +983,7 @@ input[type="range"]::-moz-range-thumb {
     overflow-y: auto;
     padding-right: 4px;
   }
+  .side > * { flex: 0 0 auto; }
   .timer-panel { order: 0; min-height: 0; }
   .list-panel {
     grid-area: list;
