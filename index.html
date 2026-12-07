@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>카페인 수면 타이머 · C·H·N·O</title>
+<meta name="description" content="국내 카페인 음료를 한 번 누르면 체내 카페인 잔량과 숙면 가능 시각을 실시간으로 계산합니다. 프랜차이즈 커피·편의점 커피·에너지드링크 용량별 카페인 DB 포함." />
+<meta name="theme-color" content="#0b0f14" />
+<meta name="color-scheme" content="dark light" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="C·H·N·O" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#beverages">음료 목록으로 건너뛰기</a>
+
+<div class="mini-timer" id="mini-timer" aria-hidden="true">
+  <div class="mini-mg"><strong id="mini-mg">0</strong><span>mg</span></div>
+  <div class="mini-sleep">숙면까지 <strong id="mini-sleep">—</strong></div>
+  <button type="button" class="mini-add" id="mini-add" aria-label="음료 추가">＋</button>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">C·H·N·O</span>
+    <span class="brand-sub">카페인 수면 타이머</span>
+  </div>
+  <div class="topbar-actions">
+    <button type="button" class="icon-btn" id="btn-install" hidden>앱 설치</button>
+    <button type="button" class="icon-btn" id="btn-info" aria-label="카페인 부작용 안내">i</button>
+    <a class="icon-btn" href="https://github.com/jjoljjol/C-H-N-O-Timer" target="_blank" rel="noopener" aria-label="GitHub 저장소">GH</a>
+    <button type="button" class="icon-btn" id="btn-settings" aria-label="설정 열기">⚙</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ── 왼쪽/상단: 실시간 타이머 ───────────────────────────── -->
+  <section class="timer-panel" aria-label="카페인 타이머">
+    <div class="card timer-card" id="timer-card">
+      <div class="timer-head">
+        <div>
+          <p class="label">지금 체내 카페인</p>
+          <p class="big"><span id="now-mg">0</span><span class="unit">mg</span></p>
+        </div>
+        <span class="badge" id="status-badge" data-status="safe">안전</span>
+      </div>
+
+      <div class="metric-row">
+        <span class="pill" id="now-mgkg">0.00 mg/kg</span>
+        <span class="pill subtle" id="now-plasma">0.0 mg/L</span>
+        <span class="pill subtle" id="now-half">반감기 5.0h</span>
+      </div>
+
+      <div class="gauge" role="progressbar" aria-labelledby="daily-line" aria-valuemin="0" aria-valuemax="400" aria-valuenow="0" id="daily-gauge">
+        <div class="gauge-fill" id="gauge-fill"></div>
+      </div>
+      <p class="gauge-caption" id="daily-line">오늘 0mg · 1일 권고 400mg</p>
+
+      <div class="sleep-block">
+        <p class="label">숙면 안전까지</p>
+        <p class="sleep-time" id="sleep-countdown">—</p>
+        <p class="sleep-at">
+          <span id="safe-clock">—</span> 이후 숙면 · 임계 <strong id="threshold-label">49mg</strong>
+        </p>
+      </div>
+
+      <div class="forecast">
+        <div class="forecast-item">
+          <span class="k">취침 예정</span>
+          <span class="v" id="bedtime-label">23:30</span>
+        </div>
+        <div class="forecast-item">
+          <span class="k">그때 예상</span>
+          <span class="v" id="bedtime-mg">0mg</span>
+        </div>
+        <div class="forecast-item">
+          <span class="k">판정</span>
+          <span class="v" id="bedtime-status">안전</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="card chart-card">
+      <figcaption>
+        카페인 감쇠 곡선
+        <span class="hint" id="chart-hint">지금 → 12시간</span>
+      </figcaption>
+      <div class="chart-wrap" id="chart-wrap">
+        <svg id="curve" role="img" aria-label="시간에 따른 체내 카페인 잔량 곡선"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="dot now"></i>지금</span>
+        <span><i class="dash bed"></i>취침</span>
+        <span><i class="dash th"></i>숙면 임계</span>
+      </div>
+    </figure>
+
+    <p class="disclaimer">
+      ※ 나이·체중·반감기로 계산한 약동학 <em>추정치</em>입니다. 개인차, 복용 중인 약, 흡연·임신 여부에 따라 크게 달라질 수 있으니 참고용으로만 사용하세요.
+    </p>
+  </section>
+
+  <!-- ── 오른쪽: 음료 찾기 ─────────────────────────────────── -->
+  <section class="list-panel" id="beverages" aria-label="음료 목록">
+    <div class="search-row">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" inputmode="search" autocomplete="off"
+               placeholder="음료·브랜드 검색 (아메리카노, 메가, 몬스터…)" aria-label="음료 검색" />
+        <button type="button" class="clear-btn" id="btn-clear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <button type="button" class="primary-btn" id="btn-custom">＋ 직접 입력</button>
+    </div>
+
+    <div class="chips" id="chips" role="tablist" aria-label="음료 분류"></div>
+
+    <div class="list-head">
+      <span id="list-count">63개 음료</span>
+      <button type="button" class="text-btn" id="btn-fav-only" aria-pressed="false">★ 즐겨찾기만</button>
+    </div>
+
+    <div id="beverage-list" class="beverage-list" aria-live="polite"></div>
+    <div id="empty" class="empty" hidden>
+      <p>검색 결과가 없어요.</p>
+      <button type="button" class="text-btn" id="btn-empty-custom">직접 입력으로 추가하기 →</button>
+    </div>
+  </section>
+
+  <!-- ── 왼쪽 아래: 오늘 기록 ──────────────────────────────── -->
+  <section class="log-panel" aria-label="오늘 마신 음료">
+    <div class="log-head">
+      <h2>오늘 마신 것</h2>
+      <span class="log-total" id="log-total">0mg</span>
+    </div>
+    <ul class="log-list" id="log-list"></ul>
+    <p class="log-empty" id="log-empty">
+      아직 기록이 없어요.<br />
+      음료를 누르면 바로 타이머가 시작됩니다.
+    </p>
+    <button type="button" class="ghost-btn" id="btn-clear-day" hidden>오늘 기록 지우기</button>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>
+    카페인 데이터는 브랜드 공식 영양정보·제품 라벨·식약처 자료를 정리한 것이며, 매장·시즌에 따라 달라질 수 있습니다.
+    <button type="button" class="link-btn" id="btn-sources">데이터 출처 보기</button>
+  </p>
+  <p class="foot-dim">C·H·N·O Timer · MIT License · 의학적 조언이 아닙니다.</p>
+</footer>
+
+<!-- ── 바텀시트 ─────────────────────────────────────────────── -->
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <h3 id="sheet-title">음료</h3>
+      <p class="sheet-sub" id="sheet-sub"></p>
+    </div>
+    <button type="button" class="icon-btn" id="sheet-close" aria-label="닫기">×</button>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div id="modal-body"></div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden>
+  <span id="toast-text"></span>
+  <button type="button" id="toast-undo">되돌리기</button>
+</div>
+
+<noscript>
+  <p class="noscript">이 앱은 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p>
+</noscript>
+
+<script src="js/caffeine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

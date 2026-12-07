@@ -1,0 +1,35 @@
+{
+  "name": "C·H·N·O Timer — 카페인 수면 타이머",
+  "short_name": "C·H·N·O",
+  "description": "국내 카페인 음료를 한 번 누르면 체내 잔량과 숙면 가능 시각을 실시간으로 계산합니다. 나이·체중으로 숙면 임계값을 보정합니다.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e13",
+  "theme_color": "#0a0e13",
+  "categories": ["health", "lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
