@@ -413,6 +413,7 @@ td strong { color: var(--text); }
 .doc-foot p { margin: 0 0 6px; font-size: 12.5px; color: var(--text-3); }
 
 @media (max-width: 620px) {
+  html { scroll-padding-top: 100px; }
   .doc { padding: 26px 16px 56px; }
   .doc-toc ol { columns: 1; }
   .doc-bar {
