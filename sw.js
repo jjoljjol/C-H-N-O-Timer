@@ -5,13 +5,18 @@
  * • 음료 DB(JSON)는 네트워크 우선 → 새 데이터가 있으면 바로 반영하고, 실패하면 캐시 사용.
  * • 캐시 버전을 올리면 예전 캐시는 activate에서 지운다.
  */
-const VERSION = 'chno-v3';
+const VERSION = 'chno-v4';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
+  './pages.css',
   './app.js',
   './js/caffeine.js',
+  './about.html',
+  './guide.html',
+  './privacy.html',
+  './terms.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
